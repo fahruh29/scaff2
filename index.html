@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scaffolding Interaktif - Representasi Grafis SPLDV</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .section h3 {
+            color: #764ba2;
+            margin: 20px 0 10px 0;
+            font-size: 1.2em;
+        }
+        
+        .data-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .data-box h4 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .data-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .data-box li {
+            padding: 5px 0;
+            font-size: 1.05em;
+        }
+        
+        .formula-box {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #17a2b8;
+            text-align: center;
+        }
+        
+        .formula {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.4em;
+            color: #17a2b8;
+            font-weight: 600;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        tr:hover td {
+            background: #f0f0f0;
+        }
+        
+        .input-field {
+            width: 120px;
+            padding: 8px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1em;
+            text-align: center;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 10px rgba(118, 75, 162, 0.3);
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .feedback {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: none;
+        }
+        
+        .feedback.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            display: block;
+        }
+        
+        .feedback.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            display: block;
+        }
+        
+        .feedback.info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            display: block;
+        }
+        
+        .graph-container {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .graph-canvas {
+            width: 100%;
+            height: 500px;
+            background: #fafafa;
+            border-radius: 8px;
+        }
+        
+        .graph-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        
+        .procedure-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .procedure-box h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        
+        .procedure-box ol {
+            padding-left: 20px;
+        }
+        
+        .procedure-box li {
+            padding: 8px 0;
+            font-size: 1.05em;
+        }
+        
+        .step-indicator {
+            display: inline-block;
+            background: #ffc107;
+            color: #333;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #ffd700 0%, #ffeb3b 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .calculator {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .calc-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .calc-input label {
+            font-weight: 600;
+            min-width: 200px;
+        }
+        
+        .calc-result {
+            font-size: 1.2em;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .status-positive {
+            color: #28a745;
+            font-weight: 700;
+        }
+        
+        .status-negative {
+            color: #dc3545;
+            font-weight: 700;
+        }
+        
+        .status-zero {
+            color: #ffc107;
+            font-weight: 700;
+        }
+        
+        .quiz-option {
+            display: block;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+        
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .quiz-option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.5s ease;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .interpretation-box {
+            background: #e7f3ff;
+            border: 2px solid #0066cc;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .interpretation-box h4 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .graph-canvas {
+                height: 400px;
+            }
+            
+            .calc-input {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 SCAFFOLDING INTERAKTIF</h1>
+            <p><strong>Representasi Grafis Pertidaksamaan Linear Dua Variabel</strong></p>
+            <p>Konteks: Analisis Usaha Fotokopi Pak Budi</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+        
+        <div class="main-content" id="content">
+            <!-- Content will be loaded here -->
+        </div>
+        
+        <div class="nav-buttons">
+            <button class="btn btn-primary" id="prevBtn" onclick="prevStep()" disabled>⬅️ Sebelumnya</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">Selanjutnya ➡️</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentStep = 1;
+        const totalSteps = 6;
+        let canvas, ctx;
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStep(1);
+        });
+        
+        function loadStep(step) {
+            currentStep = step;
+            updateProgress();
+            updateNavButtons();
+            
+            const content = document.getElementById('content');
+            content.innerHTML = getStepContent(step);
+            
+            setTimeout(() => {
+                if (document.getElementById('graphCanvas')) {
+                    initCanvas();
+                }
+            }, 100);
+        }
+        
+        function updateProgress() {
+            const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+        
+        function updateNavButtons() {
+            document.getElementById('prevBtn').disabled = currentStep === 1;
+            document.getElementById('nextBtn').textContent = currentStep === totalSteps ? '✅ Selesai' : 'Selanjutnya ➡️';
+        }
+        
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                loadStep(currentStep + 1);
+                window.scrollTo(0, 0);
+            }
+        }
+        
+        function prevStep() {
+            if (currentStep > 1) {
+                loadStep(currentStep - 1);
+                window.scrollTo(0, 0);
+            }
+        }
+        
+        function getStepContent(step) {
+            switch(step) {
+                case 1: return getStep1();
+                case 2: return getStep2();
+                case 3: return getStep3();
+                case 4: return getStep4();
+                case 5: return getStep5();
+                case 6: return getStep6();
+                default: return '';
+            }
+        }
+        
+        // STEP 1: Memahami Konteks
+        function getStep1() {
+            return `
+                <div class="section">
+                    <h2>📖 LANGKAH 1: Memahami Konteks Masalah</h2>
+                    
+                    <div class="data-box">
+                        <h4>📋 Data Usaha Fotokopi Pak Budi:</h4>
+                        <ul>
+                            <li>💰 <strong>Biaya Tetap per Bulan:</strong> Rp 500.000</li>
+                            <li>📄 <strong>Biaya per Lembar:</strong> Rp 100</li>
+                            <li>💵 <strong>Harga Jual per Lembar:</strong> Rp 200</li>
+                        </ul>
+                    </div>
+                    
+                    <h3>🔍 Identifikasi Komponen Biaya dan Pendapatan</h3>
+                    
+                    <div class="interpretation-box">
+                        <h4>Penjelasan:</h4>
+                        <p><strong>Biaya Tetap</strong> = Biaya yang harus dibayar setiap bulan (sewa, listrik dasar)</p>
+                        <p><strong>Biaya Variabel</strong> = Biaya per lembar × Jumlah lembar</p>
+                        <p><strong>Pendapatan</strong> = Harga jual × Jumlah lembar</p>
+                    </div>
+                    
+                    <h3>🧮 Contoh: Pak Budi mencetak <span class="highlight">3000 lembar</span></h3>
+                    
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <th>Langkah</th>
+                                <th>Perhitungan</th>
+                                <th>Hasil</th>
+                            </tr>
+                            <tr>
+                                <td>1. Pendapatan</td>
+                                <td>3000 × Rp 200</td>
+                                <td><strong>Rp 600.000</strong></td>
+                            </tr>
+                            <tr>
+                                <td>2. Biaya Variabel</td>
+                                <td>3000 × Rp 100</td>
+                                <td><strong>Rp 300.000</strong></td>
+                            </tr>
+                            <tr>
+                                <td>3. Biaya Tetap</td>
+                                <td>-</td>
+                                <td><strong>Rp 500.000</strong></td>
+                            </tr>
+                            <tr>
+                                <td>4. Total Biaya</td>
+                                <td>Rp 300.000 + Rp 500.000</td>
+                                <td><strong>Rp 800.000</strong></td>
+                            </tr>
+                            <tr>
+                                <td>5. Untung/Rugi</td>
+                                <td>Rp 600.000 - Rp 800.000</td>
+                                <td class="status-negative"><strong>-Rp 200.000 (RUGI)</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <h3>✏️ Latihan: Hitung untuk 6000 lembar</h3>
+                    
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <th>Langkah</th>
+                                <th>Perhitungan</th>
+                                <th>Jawaban</th>
+                            </tr>
+                            <tr>
+                                <td>1. Pendapatan</td>
+                                <td>6000 × Rp 200 =</td>
+                                <td><input type="number" class="input-field" id="ans1" placeholder="?"></td>
+                            </tr>
+                            <tr>
+                                <td>2. Biaya Variabel</td>
+                                <td>6000 × Rp 100 =</td>
+                                <td><input type="number" class="input-field" id="ans2" placeholder="?"></td>
+                            </tr>
+                            <tr>
+                                <td>3. Biaya Tetap</td>
+                                <td>-</td>
+                                <td><input type="number" class="input-field" id="ans3" placeholder="?"></td>
+                            </tr>
+                            <tr>
+                                <td>4. Total Biaya</td>
+                                <td>Biaya Variabel + Biaya Tetap =</td>
+                                <td><input type="number" class="input-field" id="ans4" placeholder="?"></td>
+                            </tr>
+                            <tr>
+                                <td>5. Untung/Rugi</td>
+                                <td>Pendapatan - Total Biaya =</td>
+                                <td><input type="number" class="input-field" id="ans5" placeholder="?"></td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="checkStep1()">✅ Periksa Jawaban</button>
+                    
+                    <div id="feedback1" class="feedback"></div>
+                </div>
+            `;
+        }
+        
+        function checkStep1() {
+            const answers = [
+                { id: 'ans1', correct: 1200000 },
+                { id: 'ans2', correct: 600000 },
+                { id: 'ans3', correct: 500000 },
+                { id: 'ans4', correct: 1100000 },
+                { id: 'ans5', correct: 100000 }
+            ];
+            
+            let allCorrect = true;
+            
+            answers.forEach((ans) => {
+                const input = document.getElementById(ans.id);
+                const value = parseInt(input.value);
+                
+                if (value === ans.correct) {
+                    input.style.borderColor = '#28a745';
+                } else {
+                    input.style.borderColor = '#dc3545';
+                    allCorrect = false;
+                }
+            });
+            
+            const feedbackDiv = document.getElementById('feedback1');
+            if (allCorrect) {
+                feedbackDiv.className = 'feedback success';
+                feedbackDiv.innerHTML = `
+                    <strong>✅ Sempurna!</strong><br>
+                    Dengan 6000 lembar, Pak Budi mendapat <strong>UNTUNG Rp 100.000</strong>.<br>
+                    Dengan 3000 lembar RUGI, dengan 6000 lembar sudah UNTUNG.<br>
+                    <strong>Pertanyaan:</strong> Pada berapa lembar Pak Budi IMPAS (tidak rugi tidak untung)?
+                `;
+            } else {
+                feedbackDiv.className = 'feedback error';
+                feedbackDiv.innerHTML = `
+                    <strong>❌ Ada yang kurang tepat.</strong> Coba periksa lagi perhitunganmu.
+                `;
+            }
+        }
+        
+        // STEP 2: Membangun Model Matematis
+        function getStep2() {
+            return `
+                <div class="section">
+                    <h2>📐 LANGKAH 2: Membangun Model Matematis</h2>
+                    
+                    <h3>🏷️ Definisi Variabel</h3>
+                    <div class="formula-box">
+                        <p><strong>x</strong> = Jumlah lembar fotokopi</p>
+                        <p><strong>y</strong> = Keuntungan/Kerugian (Rupiah)</p>
+                    </div>
+                    
+                    <h3>🔨 Membangun Rumus</h3>
+                    
+                    <div class="interpretation-box">
+                        <p>1. <strong>Pendapatan</strong> = 200x</p>
+                        <p>2. <strong>Biaya Total</strong> = 500.000 + 100x</p>
+                        <p>3. <strong>Keuntungan</strong> = Pendapatan - Biaya Total</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <p>y = 200x - (500.000 + 100x)</p>
+                        <p>y = 200x - 500.000 - 100x</p>
+                        <p class="formula">y = 100x - 500.000</p>
+                    </div>
+                    
+                    <h3>🎯 Mencari Titik Impas</h3>
+                    
+                    <p>Titik Impas: <span class="highlight">y = 0</span> (tidak untung tidak rugi)</p>
+                    
+                    <div class="formula-box">
+                        <p>0 = 100x - 500.000</p>
+                        <p>100x = 500.000</p>
+                        <p class="formula">x = 5.000 lembar</p>
+                    </div>
+                    
+                    <div class="feedback success">
+                        <strong>💡 Kesimpulan:</strong> Pak Budi harus mencetak minimal <strong>5.000 lembar</strong> agar tidak rugi!
+                    </div>
+                    
+                    <h3>📊 Lengkapi Tabel:</h3>
+                    
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <th>x (lembar)</th>
+                                <th>y = 100x - 500.000</th>
+                                <th>Hasil y</th>
+                                <th>Status</th>
+                            </tr>
+                            <tr>
+                                <td>2.000</td>
+                                <td>100(2.000) - 500.000</td>
+                                <td class="status-negative">-300.000</td>
+                                <td>RUGI</td>
+                            </tr>
+                            <tr>
+                                <td>4.000</td>
+                                <td>100(4.000) - 500.000</td>
+                                <td><input type="number" class="input-field" id="y4000" placeholder="?"></td>
+                                <td><input type="text" class="input-field" id="s4000" placeholder="?"></td>
+                            </tr>
+                            <tr>
+                                <td>5.000</td>
+                                <td>100(5.000) - 500.000</td>
+                                <td><input type="number" class="input-field" id="y5000" placeholder="?"></td>
+                                <td><input type="text" class="input-field" id="s5000" placeholder="?"></td>
+                            </tr>
+                            <tr>
+                                <td>6.000</td>
+                                <td>100(6.000) - 500.000</td>
+                                <td><input type="number" class="input-field" id="y6000" placeholder="?"></td>
+                                <td><input type="text" class="input-field" id="s6000" placeholder="?"></td>
+                            </tr>
+                            <tr>
+                                <td>8.000</td>
+                                <td>100(8.000) - 500.000</td>
+                                <td><input type="number" class="input-field" id="y8000" placeholder="?"></td>
+                                <td><input type="text" class="input-field" id="s8000" placeholder="?"></td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="checkStep2()">✅ Periksa Jawaban</button>
+                    
+                    <div id="feedback2" class="feedback"></div>
+                </div>
+            `;
+        }
+        
+        function checkStep2() {
+            const answers = {
+                'y4000': -100000, 'y5000': 0, 'y6000': 100000, 'y8000': 300000
+            };
+            
+            const statuses = {
+                's4000': 'rugi', 's5000': 'impas', 's6000': 'untung', 's8000': 'untung'
+            };
+            
+            let correct = 0;
+            
+            for (let key in answers) {
+                const input = document.getElementById(key);
+                if (parseInt(input.value) === answers[key]) {
+                    input.style.borderColor = '#28a745';
+                    correct++;
+                } else {
+                    input.style.borderColor = '#dc3545';
+                }
+            }
+            
+            for (let key in statuses) {
+                const input = document.getElementById(key);
+                const value = input.value.toLowerCase().trim();
+                if (value === statuses[key] || 
+                    (statuses[key] === 'impas' && (value === 'impas' || value === 'bep' || value === '0'))) {
+                    input.style.borderColor = '#28a745';
+                    correct++;
+                } else {
+                    input.style.borderColor = '#dc3545';
+                }
+            }
+            
+            const feedbackDiv = document.getElementById('feedback2');
+            if (correct >= 6) {
+                feedbackDiv.className = 'feedback success';
+                feedbackDiv.innerHTML = `
+                    <strong>✅ Bagus!</strong><br>
+                    <strong>Pola:</strong> x < 5.000 → RUGI | x = 5.000 → IMPAS | x > 5.000 → UNTUNG
+                `;
+            } else {
+                feedbackDiv.className = 'feedback error';
+                feedbackDiv.innerHTML = `Coba hitung lagi dengan rumus <strong>y = 100x - 500.000</strong>`;
+            }
+        }
+        
+        // STEP 3: Prosedur Menggambar Grafik
+        function getStep3() {
+            return `
+                <div class="section">
+                    <h2>📏 LANGKAH 3: Prosedur Menggambar Grafik</h2>
+                    
+                    <div class="procedure-box">
+                        <h3>📝 Langkah-Langkah Menggambar Grafik:</h3>
+                        <ol>
+                            <li>
+                                <span class="step-indicator">1</span>
+                                <strong>Siapkan Sistem Koordinat</strong><br>
+                                Gambar sumbu x (horizontal) dan sumbu y (vertikal)
+                            </li>
+                            <li>
+                                <span class="step-indicator">2</span>
+                                <strong>Tentukan Skala</strong><br>
+                                Sumbu x: jumlah lembar (ribuan)<br>
+                                Sumbu y: keuntungan/kerugian (ratusan ribu)
+                            </li>
+                            <li>
+                                <span class="step-indicator">3</span>
+                                <strong>Hitung Titik Impas</strong><br>
+                                x = 5.000 lembar (dari y = 0)
+                            </li>
+                            <li>
+                                <span class="step-indicator">4</span>
+                                <strong>Gambar Garis Impas</strong><br>
+                                Garis vertikal x = 5.000 (sejajar sumbu y)
+                            </li>
+                            <li>
+                                <span class="step-indicator">5</span>
+                                <strong>Arsir Daerah</strong><br>
+                                MERAH (kiri garis) = RUGI<br>
+                                HIJAU (kanan garis) = UNTUNG
+                            </li>
+                            <li>
+                                <span class="step-indicator">6</span>
+                                <strong>Verifikasi</strong><br>
+                                Uji titik di masing-masing daerah
+                            </li>
+                        </ol>
+                    </div>
+                    
+                    <h3>❓ Quiz</h3>
+                    
+                    <div class="calculator">
+                        <p><strong>Garis x = 5.000 adalah garis yang...</strong></p>
+                        <div class="quiz-option" onclick="selectQuiz(this, 1, false)">A. Horizontal (sejajar sumbu x)</div>
+                        <div class="quiz-option" onclick="selectQuiz(this, 1, true)">B. Vertikal (sejajar sumbu y)</div>
+                        <div class="quiz-option" onclick="selectQuiz(this, 1, false)">C. Miring</div>
+                        <div id="quiz1feedback" class="feedback"></div>
+                    </div>
+                    
+                    <div class="interpretation-box">
+                        <h4>💡 Catatan Penting:</h4>
+                        <p>Garis <strong>x = 5.000</strong> adalah garis <strong>VERTIKAL</strong> yang sejajar dengan sumbu y.</p>
+                        <ul>
+                            <li>Sebelah <strong>KIRI</strong> garis (x < 5.000): Zona <span class="status-negative">RUGI</span></li>
+                            <li>Sebelah <strong>KANAN</strong> garis (x > 5.000): Zona <span class="status-positive">UNTUNG</span></li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function selectQuiz(element, quizNum, isCorrect) {
+            const parent = element.parentElement;
+            parent.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('correct', 'incorrect'));
+            element.classList.add(isCorrect ? 'correct' : 'incorrect');
+            
+            const feedback = document.getElementById(`quiz${quizNum}feedback`);
+            if (isCorrect) {
+                feedback.className = 'feedback success';
+                feedback.innerHTML = '✅ Benar! Garis x = konstanta selalu VERTIKAL (sejajar sumbu y).';
+            } else {
+                feedback.className = 'feedback error';
+                feedback.innerHTML = '❌ Kurang tepat. Ingat: x = konstanta → garis vertikal!';
+            }
+        }
+        
+        // STEP 4: Menggambar Grafik Interaktif
+        function getStep4() {
+            return `
+                <div class="section">
+                    <h2>📈 LANGKAH 4: Menggambar Grafik Interaktif</h2>
+                    
+                    <p>Ikuti langkah-langkah untuk membangun grafik (menampilkan Kuadran I dan IV):</p>
+                    
+                    <div class="graph-container">
+                        <canvas id="graphCanvas" class="graph-canvas"></canvas>
+                        
+                        <div class="graph-controls">
+                            <button class="btn btn-primary" onclick="drawStep(1)" id="draw1">1️⃣ Gambar Sumbu</button>
+                            <button class="btn btn-primary" onclick="drawStep(2)" id="draw2" disabled>2️⃣ Tandai Skala</button>
+                            <button class="btn btn-primary" onclick="drawStep(3)" id="draw3" disabled>3️⃣ Garis Impas</button>
+                            <button class="btn btn-primary" onclick="drawStep(4)" id="draw4" disabled>4️⃣ Arsir Daerah</button>
+                            <button class="btn btn-primary" onclick="drawStep(5)" id="draw5" disabled>5️⃣ Tandai Titik</button>
+                            <button class="btn btn-warning" onclick="resetCanvas()">🔄 Reset</button>
+                        </div>
+                    </div>
+                    
+                    <div id="graphExplanation" class="feedback info" style="display:none;"></div>
+                </div>
+            `;
+        }
+        
+        function initCanvas() {
+            canvas = document.getElementById('graphCanvas');
+            if (!canvas) return;
+            
+            ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            
+            ctx.fillStyle = '#fafafa';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        
+        function resetCanvas() {
+            initCanvas();
+            for (let i = 2; i <= 5; i++) {
+                const btn = document.getElementById(`draw${i}`);
+                if (btn) btn.disabled = true;
+            }
+            document.getElementById('graphExplanation').style.display = 'none';
+        }
+        
+        function drawStep(step) {
+            const originX = 80;
+            const originY = canvas.height / 2; // Center for showing both quadrants I and IV
+            const scaleX = (canvas.width - 120) / 10; // 10 units for x (0 to 10 thousand)
+            const scaleY = (canvas.height - 80) / 10; // 10 units for y (-5 to 5 hundred thousand)
+            
+            switch(step) {
+                case 1: // Draw axes
+                    ctx.strokeStyle = '#333';
+                    ctx.lineWidth = 2;
+                    
+                    // X-axis (at y=0, which is originY)
+                    ctx.beginPath();
+                    ctx.moveTo(originX, originY);
+                    ctx.lineTo(canvas.width - 40, originY);
+                    ctx.stroke();
+                    
+                    // Arrow for X
+                    ctx.beginPath();
+                    ctx.moveTo(canvas.width - 40, originY);
+                    ctx.lineTo(canvas.width - 50, originY - 5);
+                    ctx.lineTo(canvas.width - 50, originY + 5);
+                    ctx.closePath();
+                    ctx.fill();
+                    
+                    // Y-axis
+                    ctx.beginPath();
+                    ctx.moveTo(originX, 40);
+                    ctx.lineTo(originX, canvas.height - 40);
+                    ctx.stroke();
+                    
+                    // Arrow for Y (up)
+                    ctx.beginPath();
+                    ctx.moveTo(originX, 40);
+                    ctx.lineTo(originX - 5, 50);
+                    ctx.lineTo(originX + 5, 50);
+                    ctx.closePath();
+                    ctx.fill();
+                    
+                    // Arrow for Y (down)
+                    ctx.beginPath();
+                    ctx.moveTo(originX, canvas.height - 40);
+                    ctx.lineTo(originX - 5, canvas.height - 50);
+                    ctx.lineTo(originX + 5, canvas.height - 50);
+                    ctx.closePath();
+                    ctx.fill();
+                    
+                    // Labels
+                    ctx.fillStyle = '#333';
+                    ctx.font = 'bold 14px Poppins';
+                    ctx.fillText('x (ribu lembar)', canvas.width - 150, originY - 10);
+                    ctx.fillText('y (ratusan ribu Rp)', originX + 10, 55);
+                    ctx.fillText('O', originX - 20, originY + 5);
+                    
+                    // Quadrant labels
+                    ctx.font = 'bold 12px Poppins';
+                    ctx.fillStyle = '#28a745';
+                    ctx.fillText('Kuadran I', canvas.width - 120, 80);
+                    ctx.fillText('(x>0, y>0)', canvas.width - 120, 95);
+                    
+                    ctx.fillStyle = '#dc3545';
+                    ctx.fillText('Kuadran IV', canvas.width - 120, canvas.height - 80);
+                    ctx.fillText('(x>0, y<0)', canvas.width - 120, canvas.height - 65);
+                    
+                    document.getElementById('draw2').disabled = false;
+                    showExplanation('✅ Langkah 1: Sumbu koordinat telah digambar. Kuadran I (atas) untuk y positif (UNTUNG), Kuadran IV (bawah) untuk y negatif (RUGI).');
+                    break;
+                    
+                case 2: // Draw scale
+                    ctx.fillStyle = '#666';
+                    ctx.font = '12px Poppins';
+                    ctx.strokeStyle = '#ddd';
+                    ctx.lineWidth = 1;
+                    
+                    // X-axis scale (1 to 10, representing 1,000 to 10,000)
+                    for (let i = 1; i <= 10; i++) {
+                        const x = originX + i * scaleX;
+                        ctx.beginPath();
+                        ctx.moveTo(x, originY - 5);
+                        ctx.lineTo(x, originY + 5);
+                        ctx.strokeStyle = '#333';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                        ctx.fillStyle = '#333';
+                        ctx.fillText(i.toString(), x - 5, originY + 25);
+                        
+                        // Grid lines (light)
+                        ctx.beginPath();
+                        ctx.moveTo(x, 40);
+                        ctx.lineTo(x, canvas.height - 40);
+                        ctx.strokeStyle = '#eee';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                    
+                    // Y-axis scale (-5 to 5)
+                    for (let i = -5; i <= 5; i++) {
+                        const y = originY - i * scaleY;
+                        if (i !== 0) {
+                            ctx.beginPath();
+                            ctx.moveTo(originX - 5, y);
+                            ctx.lineTo(originX + 5, y);
+                            ctx.strokeStyle = '#333';
+                            ctx.lineWidth = 2;
+                            ctx.stroke();
+                            ctx.fillStyle = '#333';
+                            ctx.fillText(i.toString(), originX - 30, y + 5);
+                        }
+                    }
+                    
+                    document.getElementById('draw3').disabled = false;
+                    showExplanation('✅ Langkah 2: Skala ditambahkan. Sumbu x: 1 unit = 1.000 lembar. Sumbu y: 1 unit = Rp 100.000. Positif di atas, negatif di bawah.');
+                    break;
+                    
+                case 3: // Draw BEP line (vertical line at x = 5)
+                    const bepX = originX + 5 * scaleX;
+                    
+                    ctx.strokeStyle = '#ffc107';
+                    ctx.lineWidth = 4;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(bepX, 40);
+                    ctx.lineTo(bepX, canvas.height - 40);
+                    ctx.stroke();
+                    
+                    // Label BEP line
+                    ctx.fillStyle = '#856404';
+                    ctx.font = 'bold 16px Poppins';
+                    ctx.fillText('x = 5.000', bepX - 35, 70);
+                    ctx.font = 'bold 14px Poppins';
+                    ctx.fillText('GARIS IMPAS', bepX - 50, 90);
+                    
+                    // Mark the BEP point on x-axis
+                    ctx.fillStyle = '#ffc107';
+                    ctx.beginPath();
+                    ctx.arc(bepX, originY, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#333';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    
+                    document.getElementById('draw4').disabled = false;
+                    showExplanation('✅ Langkah 3: Garis IMPAS x = 5.000 digambar VERTIKAL (sejajar sumbu y). Garis ini memisahkan zona RUGI dan UNTUNG.');
+                    break;
+                    
+                case 4: // Shade regions
+                    const bepXShade = originX + 5 * scaleX;
+                    
+                    // Shade LOSS region (left of BEP line) - RED
+                    ctx.fillStyle = 'rgba(220, 53, 69, 0.3)';
+                    ctx.fillRect(originX, 40, bepXShade - originX, canvas.height - 80);
+                    
+                    // Shade PROFIT region (right of BEP line) - GREEN
+                    ctx.fillStyle = 'rgba(40, 167, 69, 0.3)';
+                    ctx.fillRect(bepXShade, 40, canvas.width - 40 - bepXShade, canvas.height - 80);
+                    
+                    // Labels for regions
+                    ctx.fillStyle = '#dc3545';
+                    ctx.font = 'bold 20px Poppins';
+                    ctx.fillText('RUGI', originX + 60, originY + 50);
+                    ctx.font = 'bold 14px Poppins';
+                    ctx.fillText('(x < 5.000)', originX + 50, originY + 75);
+                    
+                    ctx.fillStyle = '#28a745';
+                    ctx.font = 'bold 20px Poppins';
+                    ctx.fillText('UNTUNG', bepXShade + 60, originY - 30);
+                    ctx.font = 'bold 14px Poppins';
+                    ctx.fillText('(x > 5.000)', bepXShade + 65, originY - 10);
+                    
+                    document.getElementById('draw5').disabled = false;
+                    showExplanation('✅ Langkah 4: Daerah diarsir! MERAH (kiri garis) = RUGI, HIJAU (kanan garis) = UNTUNG. Garis impas membagi bidang koordinat.');
+                    break;
+                    
+                case 5: // Mark sample points
+                    const points = [
+                        { x: 3, y: -2, label: '(3rb, -200rb)', color: '#dc3545' },
+                        { x: 4, y: -1, label: '(4rb, -100rb)', color: '#dc3545' },
+                        { x: 6, y: 1, label: '(6rb, 100rb)', color: '#28a745' },
+                        { x: 8, y: 3, label: '(8rb, 300rb)', color: '#28a745' }
+                    ];
+                    
+                    points.forEach(p => {
+                        const px = originX + p.x * scaleX;
+                        const py = originY - p.y * scaleY;
+                        
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.arc(px, py, 8, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.strokeStyle = '#333';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                        
+                        ctx.fillStyle = '#333';
+                        ctx.font = 'bold 11px Poppins';
+                        ctx.fillText(p.label, px + 10, py - 10);
+                    });
+                    
+                    showExplanation('✅ Langkah 5: Titik-titik contoh ditandai. Titik MERAH di zona rugi, titik HIJAU di zona untung. Perhatikan posisi relatif terhadap garis impas!');
+                    break;
+            }
+        }
+        
+        function showExplanation(text) {
+            const exp = document.getElementById('graphExplanation');
+            exp.style.display = 'block';
+            exp.innerHTML = text;
+        }
+        
+        // STEP 5: Interpretasi dan Verifikasi
+        function getStep5() {
+            return `
+                <div class="section">
+                    <h2>🔍 LANGKAH 5: Interpretasi dan Verifikasi</h2>
+                    
+                    <h3>📊 Interpretasi Kuadran</h3>
+                    
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <th>Kuadran</th>
+                                <th>Kondisi</th>
+                                <th>Interpretasi</th>
+                            </tr>
+                            <tr>
+                                <td><strong>I</strong></td>
+                                <td>x > 0, y > 0</td>
+                                <td class="status-positive">Sudah produksi dan UNTUNG ✅</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IV</strong></td>
+                                <td>x > 0, y < 0</td>
+                                <td class="status-negative">Sudah produksi tapi RUGI ⚠️</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <h3>✅ Cara Mengecek Daerah</h3>
+                    
+                    <div class="procedure-box">
+                        <ol>
+                            <li>Pilih titik di daerah yang ingin diuji</li>
+                            <li>Lihat apakah x < 5.000 atau x > 5.000</li>
+                            <li>x < 5.000 → RUGI (daerah merah)</li>
+                            <li>x > 5.000 → UNTUNG (daerah hijau)</li>
+                            <li>x = 5.000 → IMPAS (tepat di garis)</li>
+                        </ol>
+                    </div>
+                    
+                    <h3>🧪 Praktik Verifikasi</h3>
+                    
+                    <div class="calculator">
+                        <p><strong>Titik (3.000, -200.000) berada di daerah...</strong></p>
+                        <div class="quiz-option" onclick="verifyPoint(this, 1, true)">🔴 RUGI (karena 3.000 < 5.000)</div>
+                        <div class="quiz-option" onclick="verifyPoint(this, 1, false)">🟢 UNTUNG</div>
+                        <div id="verify1" class="feedback"></div>
+                    </div>
+                    
+                    <div class="calculator">
+                        <p><strong>Titik (7.000, 200.000) berada di daerah...</strong></p>
+                        <div class="quiz-option" onclick="verifyPoint(this, 2, false)">🔴 RUGI</div>
+                        <div class="quiz-option" onclick="verifyPoint(this, 2, true)">🟢 UNTUNG (karena 7.000 > 5.000)</div>
+                        <div id="verify2" class="feedback"></div>
+                    </div>
+                    
+                    <div class="interpretation-box">
+                        <h4>💡 Kesimpulan:</h4>
+                        <ul>
+                            <li>Garis impas x = 5.000 adalah garis <strong>VERTIKAL</strong></li>
+                            <li>Di <strong>KIRI</strong> garis = RUGI (merah)</li>
+                            <li>Di <strong>KANAN</strong> garis = UNTUNG (hijau)</li>
+                            <li>Semakin ke kanan, semakin besar keuntungan</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function verifyPoint(element, num, isCorrect) {
+            const parent = element.parentElement;
+            parent.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('correct', 'incorrect'));
+            element.classList.add(isCorrect ? 'correct' : 'incorrect');
+            
+            const feedback = document.getElementById(`verify${num}`);
+            feedback.className = 'feedback ' + (isCorrect ? 'success' : 'error');
+            feedback.innerHTML = isCorrect ? '✅ Benar!' : '❌ Coba lagi. Bandingkan nilai x dengan 5.000.';
+        }
+        
+        // STEP 6: Simulasi dan Refleksi
+        function getStep6() {
+            return `
+                <div class="section">
+                    <h2>🚀 LANGKAH 6: Simulasi dan Refleksi</h2>
+                    
+                    <h3>🧮 Kalkulator Interaktif</h3>
+                    
+                    <div class="calculator">
+                        <div class="calc-input">
+                            <label>Jumlah Lembar Fotokopi:</label>
+                            <input type="number" class="input-field" id="calcX" placeholder="Contoh: 7000" oninput="calculateProfit()">
+                        </div>
+                        
+                        <div id="calcResult" class="calc-result" style="display:none;"></div>
+                    </div>
+                    
+                    <h3>📝 Refleksi</h3>
+                    
+                    <div class="interpretation-box">
+                        <h4>Pertanyaan:</h4>
+                        <ol>
+                            <li><strong>Mengapa garis impas VERTIKAL (sejajar sumbu y)?</strong><br>
+                            Karena garis x = konstanta selalu vertikal. Titik impas terjadi pada nilai x tertentu (5.000 lembar).</li>
+                            <li><strong>Mengapa daerah UNTUNG di sebelah KANAN?</strong><br>
+                            Karena x > 5.000 berarti penjualan melebihi titik impas, sehingga menghasilkan keuntungan.</li>
+                            <li><strong>Bagaimana jika garis impas bergeser ke kiri?</strong><br>
+                            Berarti titik impas lebih kecil, usaha lebih cepat untung.</li>
+                        </ol>
+                    </div>
+                    
+                    <h3>🎯 Ringkasan</h3>
+                    
+                    <div class="feedback success">
+                        <h4>Yang Telah Dipelajari:</h4>
+                        <ul>
+                            <li>✅ Model matematis: y = 100x - 500.000</li>
+                            <li>✅ Titik impas: x = 5.000 lembar</li>
+                            <li>✅ Garis impas VERTIKAL (sejajar sumbu y)</li>
+                            <li>✅ Kiri garis = RUGI (merah)</li>
+                            <li>✅ Kanan garis = UNTUNG (hijau)</li>
+                            <li>✅ Kuadran I dan IV dalam konteks bisnis</li>
+                        </ul>
+                    </div>
+                    
+                    <h3>🏠 Tugas Rumah</h3>
+                    
+                    <div class="procedure-box">
+                        <h3>Buat Analisis Usaha Sendiri:</h3>
+                        <ol>
+                            <li>Pilih usaha kecil (es teh, gorengan, dll)</li>
+                            <li>Tentukan biaya tetap dan variabel</li>
+                            <li>Hitung titik impas</li>
+                            <li>Gambar garis impas vertikal</li>
+                            <li>Arsir zona rugi (merah) dan untung (hijau)</li>
+                        </ol>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function calculateProfit() {
+            const x = parseInt(document.getElementById('calcX').value);
+            const resultDiv = document.getElementById('calcResult');
+            
+            if (isNaN(x) || x < 0) {
+                resultDiv.style.display = 'none';
+                return;
+            }
+            
+            const y = 100 * x - 500000;
+            let status, statusClass, position;
+            
+            if (x < 5000) {
+                status = 'RUGI';
+                statusClass = 'status-negative';
+                position = 'KIRI garis impas (zona merah)';
+            } else if (x > 5000) {
+                status = 'UNTUNG';
+                statusClass = 'status-positive';
+                position = 'KANAN garis impas (zona hijau)';
+            } else {
+                status = 'IMPAS';
+                statusClass = 'status-zero';
+                position = 'TEPAT di garis impas';
+            }
+            
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <p><strong>Perhitungan:</strong></p>
+                <p>y = 100(${x.toLocaleString()}) - 500.000 = <strong>${y.toLocaleString()}</strong></p>
+                <p class="${statusClass}">Status: <strong>${status} ${y !== 0 ? 'Rp ' + Math.abs(y).toLocaleString() : ''}</strong></p>
+                <p>📍 Posisi: ${position}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
